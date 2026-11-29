@@ -1,0 +1,24 @@
+:root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+html, body { margin: 0; height: 100%; background: #f4f1ea; color: #222; }
+[hidden] { display: none !important; }
+
+.gate { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+.gate form { width: 100%; max-width: 340px; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }
+.gate h1 { margin: 0 0 8px; font-size: 1.4rem; }
+.gate input, .gate button { width: 100%; box-sizing: border-box; font-size: 1rem; padding: 12px; margin-top: 12px; border-radius: 8px; }
+.gate input { border: 1px solid #bbb; }
+.gate button { border: 0; background: #2f6f4f; color: #fff; font-weight: 600; }
+.gate button:disabled { opacity: .6; }
+.msg { color: #b00020; min-height: 1.2em; margin: 12px 0 0; }
+
+#viewer { position: fixed; inset: 0; }
+#FamilyChart { width: 100%; height: 100%; background: #f4f1ea; }
+#FamilyChart .card-inner { font-size: 12px; }
+
+.sheet { position: absolute; z-index: 1000; left: 0; right: 0; bottom: 0; max-height: 60%; overflow: auto; background: #fff; padding: 16px 16px 24px; box-shadow: 0 -2px 12px rgba(0,0,0,.2); border-radius: 16px 16px 0 0; box-sizing: border-box; }
+.sheet h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.sheet img { float: right; width: 96px; height: 96px; object-fit: cover; border-radius: 8px; margin: 0 0 8px 12px; }
+.sheet dl { margin: 0; }
+.sheet dt { font-size: .75rem; text-transform: uppercase; color: #666; margin-top: 8px; }
+.sheet dd { margin: 2px 0 0; font-size: 1rem; }
+#sheet-close { position: absolute; top: 4px; right: 8px; border: 0; background: none; font-size: 1.8rem; line-height: 1; padding: 8px; }

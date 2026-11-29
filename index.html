@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Árbol familiar</title>
+  <link rel="stylesheet" href="vendor/family-chart.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="gate" class="gate">
+    <form id="gate-form" autocomplete="off" method="post" onsubmit="return false">
+      <h1>Árbol familiar</h1>
+      <p>Escribe la contraseña de la familia.</p>
+      <input id="password" type="password" aria-label="Contraseña" autocapitalize="none" autocorrect="off">
+      <button type="submit" id="enter">Entrar</button>
+      <p id="gate-msg" class="msg" role="alert"></p>
+    </form>
+  </main>
+
+  <div id="viewer" hidden>
+    <div id="FamilyChart" class="f3"></div>
+    <aside id="sheet" class="sheet" hidden aria-live="polite">
+      <button id="sheet-close" type="button" aria-label="Cerrar">×</button>
+      <img id="sheet-photo" alt="" hidden>
+      <h2 id="sheet-name"></h2>
+      <dl id="sheet-data"></dl>
+    </aside>
+  </div>
+
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/family-chart.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
