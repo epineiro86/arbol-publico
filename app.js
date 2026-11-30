@@ -1,5 +1,6 @@
 import { decryptPayload } from "./crypto.js";
 import { toChartData } from "./adapter.js";
+import { renderTimeline, renderCalendar, todayISO } from "./views.js";
 
 const $ = (id) => document.getElementById(id);
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
@@ -19,7 +20,13 @@ export function formatDate(s) {
   return d ? `${Number(d)} ${mes} ${y}` : `${mes} ${y}`;
 }
 
+let chart = null;
+let byId = new Map();
+let currentId = null;
+let timeline = null;
+
 function showSheet(p) {
+  currentId = p.id;
   const photo = $("sheet-photo");
   if (p.foto && p.foto.startsWith("data:image/")) {
     photo.src = p.foto;
@@ -46,15 +53,29 @@ function showSheet(p) {
   $("sheet").hidden = false;
 }
 
+function pick(id) {
+  const p = byId.get(id);
+  if (p) showSheet(p);
+}
+
+function showView(name) {
+  for (const b of document.querySelectorAll("#tabs [data-view]")) {
+    b.setAttribute("aria-selected", String(b.dataset.view === name));
+  }
+  for (const v of ["tree", "timeline", "calendar"]) $("view-" + v).hidden = v !== name;
+  if (name === "tree" && chart) chart.updateTree({ tree_position: "inherit", transition_time: 0 });
+  if (name === "timeline" && timeline) timeline.fit();
+}
+
 function drawTree(tree) {
-  const byId = new Map(tree.people.map((p) => [p.id, p]));
-  const chart = f3.createChart("#FamilyChart", toChartData(tree))
+  byId = new Map(tree.people.map((p) => [p.id, p]));
+  chart = f3.createChart("#FamilyChart", toChartData(tree))
     .setTransitionTime(400)
     .setCardXSpacing(200)
     .setCardYSpacing(130)
     .setSingleParentEmptyCard(false)
     .setShowSiblingsOfMain(false);
-  const card = chart.setCardHtml()
+  chart.setCardHtml()
     .setCardDisplay([
       (d) => esc(d.data.nombre),
       (d) => esc(formatDate(d.data.nacimiento)),
@@ -63,11 +84,16 @@ function drawTree(tree) {
     .setOnCardClick((e, d) => {
       chart.updateMainId(d.data.id);
       chart.updateTree({ tree_position: "main_to_middle" });
-      const p = byId.get(d.data.id);
-      if (p) showSheet(p);
+      pick(d.data.id);
     });
   if (byId.has(tree.root)) chart.updateMainId(tree.root);
   chart.updateTree({ initial: true });
+}
+
+function drawOtherViews(tree) {
+  const today = todayISO();
+  timeline = renderTimeline($("view-timeline"), tree, today, pick);
+  renderCalendar($("view-calendar"), tree, today, pick);
 }
 
 async function enter(password) {
@@ -89,12 +115,12 @@ async function enter(password) {
     msg.textContent = e.message;
     return;
   }
-  let tree;
   try {
-    tree = JSON.parse(text);
+    const tree = JSON.parse(text);
     $("gate").hidden = true;
     $("viewer").hidden = false;
     drawTree(tree);
+    drawOtherViews(tree);
   } catch {
     $("gate").hidden = false;
     $("viewer").hidden = true;
@@ -113,3 +139,13 @@ $("gate-form").addEventListener("submit", async (e) => {
   }
 });
 $("sheet-close").addEventListener("click", () => { $("sheet").hidden = true; });
+$("sheet-tree").addEventListener("click", () => {
+  if (!currentId || !chart) return;
+  showView("tree");
+  chart.updateMainId(currentId);
+  chart.updateTree({ tree_position: "main_to_middle" });
+  $("sheet").hidden = true;
+});
+for (const b of document.querySelectorAll("#tabs [data-view]")) {
+  b.addEventListener("click", () => showView(b.dataset.view));
+}

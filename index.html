@@ -20,12 +20,23 @@
   </main>
 
   <div id="viewer" hidden>
-    <div id="FamilyChart" class="f3"></div>
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Vistas">
+      <button type="button" role="tab" data-view="tree" aria-selected="true">Árbol</button>
+      <button type="button" role="tab" data-view="timeline" aria-selected="false">Cronología</button>
+      <button type="button" role="tab" data-view="calendar" aria-selected="false">Cumpleaños</button>
+    </nav>
+    <section id="view-tree" class="view" role="tabpanel">
+      <div id="FamilyChart" class="f3"></div>
+    </section>
+    <section id="view-timeline" class="view scrollable" role="tabpanel" hidden></section>
+    <section id="view-calendar" class="view scrollable" role="tabpanel" hidden></section>
+
     <aside id="sheet" class="sheet" hidden aria-live="polite">
       <button id="sheet-close" type="button" aria-label="Cerrar">×</button>
       <img id="sheet-photo" alt="" hidden>
       <h2 id="sheet-name"></h2>
       <dl id="sheet-data"></dl>
+      <button id="sheet-tree" type="button" class="link-btn">Ver en el árbol</button>
     </aside>
   </div>
 
