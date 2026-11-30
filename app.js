@@ -86,8 +86,22 @@ function drawTree(tree) {
       chart.updateTree({ tree_position: "main_to_middle" });
       pick(d.data.id);
     });
-  if (byId.has(tree.root)) chart.updateMainId(tree.root);
-  chart.updateTree({ initial: true });
+  // Vista inicial: parte del ancestro con más descendientes para que se vea toda la familia, ajustado a pantalla.
+  const count = (id, seen = new Set()) => {
+    if (seen.has(id)) return 0;
+    seen.add(id);
+    for (const h of byId.get(id)?.hijos || []) count(h, seen);
+    return seen.size;
+  };
+  let top = null;
+  let best = -1;
+  for (const p of tree.people) {
+    if (byId.has(p.padre) || byId.has(p.madre)) continue;
+    const n = count(p.id);
+    if (n > best) { best = n; top = p.id; }
+  }
+  if (top) chart.updateMainId(top);
+  chart.updateTree({ initial: true, tree_position: "fit" });
 }
 
 function drawOtherViews(tree) {
